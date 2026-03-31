@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olimpiada Națională – Fabricarea Produselor din Lemn</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --oak: #5C3A1E;
+  --walnut: #2E1A0E;
+  --pine: #C68B40;
+  --cream: #F5EDD8;
+  --bark: #8B6040;
+  --grain: #E8D5B0;
+  --gold: #D4A017;
+  --text: #1C1007;
+  --light: #FAF5EA;
+  --white: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--text); overflow-x: hidden; }
+
+/* GRAIN TEXTURE */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: repeating-linear-gradient(91deg, transparent, transparent 3px, rgba(92,58,30,0.018) 3px, rgba(92,58,30,0.018) 6px);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── NAVIGATION ─────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(46,26,14,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212,160,23,0.2);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vw; height: 64px; max-width: 1400px; margin: 0 auto;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.01em; line-height: 1.3;
+  cursor: pointer; text-decoration: none;
+}
+.nav-logo span { color: var(--gold); display: block; font-size: 0.75rem; font-weight: 400; }
+
+.nav-menu {
+  display: flex; align-items: center; gap: 0; list-style: none;
+}
+.nav-menu li { position: relative; }
+.nav-menu > li > a {
+  display: block; padding: 0 0.9rem; height: 64px; line-height: 64px;
+  text-decoration: none; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(245,237,216,0.7); transition: color 0.2s;
+  white-space: nowrap;
+}
+.nav-menu > li > a:hover,
+.nav-menu > li > a.active { color: var(--gold); }
+.nav-menu > li > a.active::after {
+  content: ''; position: absolute; bottom: 0; left: 0.9rem; right: 0.9rem;
+  height: 2px; background: var(--gold);
+}
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+}
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s; }
+
+/* MOBILE NAV */
+.mobile-nav {
+  display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+  background: var(--walnut); z-index: 999; overflow-y: auto;
+  flex-direction: column; padding: 2rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  display: block; padding: 1rem 0; font-size: 1rem; font-weight: 500;
+  color: var(--cream); text-decoration: none; letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255,255,255,0.06); text-transform: uppercase;
+}
+.mobile-nav a:hover { color: var(--gold); }
+
+/* ── PAGE SYSTEM ────────────────────── */
+.page { display: none; padding-top: 64px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ── PAGE HERO BANNER ───────────────── */
+.page-banner {
+  background: var(--walnut); padding: 4rem 6vw 3rem;
+  position: relative; overflow: hidden;
+}
+.page-banner::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.banner-label {
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem;
+}
+.banner-label::before { content: ''; width: 20px; height: 1px; background: var(--gold); display: block; }
+.page-banner h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem); color: var(--cream);
+  font-weight: 900; line-height: 1.1;
+}
+.page-banner h1 em { font-style: italic; color: var(--pine); }
+
+/* ── WOOD DIVIDER ───────────────────── */
+.wood-divider {
+  height: 4px;
+  background: linear-gradient(90deg, var(--walnut), var(--pine), var(--gold), var(--pine), var(--walnut));
+  opacity: 0.7;
+}
+
+/* ── SECTION ────────────────────────── */
+.section { padding: 5rem 6vw; position: relative; z-index: 1; }
+.section-alt { background: var(--cream); }
+.section-dark { background: var(--walnut); }
+
+.section-label {
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-label::before { content: ''; width: 20px; height: 1px; background: var(--gold); display: block; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700;
+  color: var(--walnut); margin-bottom: 0.8rem; line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--pine); }
+.section-title.light { color: var(--cream); }
+.section-sub { font-size: 0.95rem; color: var(--bark); line-height: 1.7; max-width: 520px; margin-bottom: 2.5rem; }
+.section-sub.light { color: rgba(245,237,216,0.6); }
+
+/* ── BUTTONS ────────────────────────── */
+.btn {
+  display: inline-block; padding: 0.8rem 1.8rem; font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; border: none; transition: all 0.2s;
+}
+.btn-gold { background: var(--gold); color: var(--walnut); }
+.btn-gold:hover { background: var(--pine); transform: translateY(-1px); }
+.btn-outline { border: 1.5px solid var(--oak); color: var(--oak); background: transparent; }
+.btn-outline:hover { background: var(--oak); color: var(--cream); }
+.btn-outline-light { border: 1.5px solid rgba(245,237,216,0.4); color: var(--cream); background: transparent; }
+.btn-outline-light:hover { border-color: var(--cream); background: rgba(255,255,255,0.05); }
+
+/* ══════════════════════════════════════
+   PAGE: ACASĂ
+══════════════════════════════════════ */
+.hero {
+  position: relative; min-height: calc(100vh - 64px);
+  display: flex; align-items: center;
+  background: var(--walnut); overflow: hidden; padding: 0 6vw;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 72% 50%, rgba(198,139,64,0.15) 0%, transparent 65%);
+}
+.hero-rings {
+  position: absolute; right: -6vw; top: 50%; transform: translateY(-50%);
+  width: 60vw; height: 60vw; max-width: 680px; max-height: 680px; opacity: 0.1;
+}
+.hero-content { position: relative; z-index: 2; max-width: 580px; animation: fadeUp 0.9s ease both; }
+.hero-eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem); font-weight: 900;
+  color: var(--cream); line-height: 1.05; margin-bottom: 1.4rem;
+}
+.hero h1 em { font-style: italic; color: var(--pine); }
+.hero-desc { font-size: 1rem; color: rgba(245,237,216,0.6); line-height: 1.75; max-width: 430px; margin-bottom: 2.2rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-stats {
+  position: absolute; bottom: 2.5rem; right: 6vw; z-index: 2;
+  display: flex; gap: 2.5rem; animation: fadeUp 0.9s 0.25s ease both;
+}
+.stat { text-align: center; border-left: 1px solid rgba(245,237,216,0.12); padding-left: 2rem; }
+.stat:first-child { border-left: none; padding-left: 0; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); display: block; }
+.stat-label { font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,237,216,0.45); display: block; margin-top: 0.15rem; }
+
+/* Quick links grid */
+.quick-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: rgba(92,58,30,0.12); border: 1px solid rgba(92,58,30,0.12);
+}
+.quick-card {
+  background: var(--white); padding: 2rem 1.5rem;
+  cursor: pointer; transition: background 0.2s, transform 0.2s;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.quick-card:hover { background: var(--walnut); transform: translateY(-2px); }
+.quick-card:hover .qc-title { color: var(--cream); }
+.quick-card:hover .qc-desc { color: rgba(245,237,216,0.55); }
+.quick-card:hover .qc-icon { background: var(--gold); }
+.qc-icon {
+  width: 42px; height: 42px; background: var(--grain);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  transition: background 0.2s;
+}
+.qc-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--walnut); font-weight: 700; }
+.qc-desc { font-size: 0.82rem; color: var(--bark); line-height: 1.55; }
+
+/* Announce bar */
+.announce {
+  background: var(--gold); padding: 0.9rem 6vw;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.announce p { font-size: 0.85rem; font-weight: 600; color: var(--walnut); }
+.announce a { font-size: 0.8rem; font-weight: 700; color: var(--walnut); text-decoration: underline; white-space: nowrap; }
+
+/* ══════════════════════════════════════
+   PAGE: COMISII
+══════════════════════════════════════ */
+.comisii-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2rem; }
+.comisie-card {
+  border: 1px solid rgba(92,58,30,0.12); background: var(--white); overflow: hidden;
+}
+.comisie-header {
+  background: var(--walnut); padding: 1.2rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.comisie-num {
+  font-family: 'Playfair Display', serif; font-size: 1.8rem;
+  font-weight: 900; color: rgba(212,160,23,0.3); line-height: 1;
+}
+.comisie-header h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream); }
+.comisie-body { padding: 1.5rem; }
+.member-row {
+  display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(92,58,30,0.07);
+}
+.member-row:last-child { border-bottom: none; }
+.member-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--grain); display: flex; align-items: center;
+  justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+}
+.member-info { flex: 1; }
+.member-name { font-size: 0.88rem; font-weight: 600; color: var(--walnut); }
+.member-role { font-size: 0.75rem; color: var(--bark); margin-top: 0.1rem; }
+.member-badge {
+  font-size: 0.65rem; padding: 0.2rem 0.6rem; letter-spacing: 0.08em;
+  text-transform: uppercase; background: var(--grain); color: var(--oak); font-weight: 600;
+}
+.member-badge.presedinte { background: var(--walnut); color: var(--gold); }
+
+/* ══════════════════════════════════════
+   PAGE: CONCURENȚI
+══════════════════════════════════════ */
+.filter-bar {
+  display: flex; gap: 0.8rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: center;
+}
+.filter-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bark); margin-right: 0.5rem; }
+.filter-btn {
+  padding: 0.4rem 1rem; font-size: 0.78rem; font-weight: 500;
+  border: 1.5px solid rgba(92,58,30,0.2); background: transparent;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.04em;
+  color: var(--bark);
+}
+.filter-btn:hover, .filter-btn.active { background: var(--walnut); color: var(--cream); border-color: var(--walnut); }
+
+.concurenti-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--white); border: 1px solid rgba(92,58,30,0.1);
+}
+.concurenti-table th {
+  background: var(--walnut); color: var(--gold);
+  padding: 0.85rem 1.2rem; font-size: 0.72rem;
+  letter-spacing: 0.12em; text-transform: uppercase; text-align: left;
+  font-weight: 600;
+}
+.concurenti-table td {
+  padding: 0.85rem 1.2rem; font-size: 0.88rem;
+  border-bottom: 1px solid rgba(92,58,30,0.07); color: var(--text);
+}
+.concurenti-table tr:last-child td { border-bottom: none; }
+.concurenti-table tr:hover td { background: rgba(232,213,176,0.3); }
+.nr-badge {
+  display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--grain); text-align: center; line-height: 28px;
+  font-size: 0.78rem; font-weight: 700; color: var(--oak);
+}
+.judet-tag {
+  font-size: 0.72rem; padding: 0.2rem 0.6rem; background: var(--grain);
+  color: var(--oak); letter-spacing: 0.06em; font-weight: 500;
+}
+.medal { font-size: 1.1rem; }
+
+/* ══════════════════════════════════════
+   PAGE: INFORMAȚII
+══════════════════════════════════════ */
+.info-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.info-block { margin-bottom: 2.5rem; }
+.info-block h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem;
+  color: var(--walnut); margin-bottom: 1rem; padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--grain);
+}
+.info-block p { font-size: 0.9rem; color: var(--bark); line-height: 1.75; margin-bottom: 0.8rem; }
+.info-block ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.info-block li {
+  font-size: 0.88rem; color: var(--text); display: flex;
+  align-items: flex-start; gap: 0.7rem; line-height: 1.55;
+}
+.info-block li::before {
+  content: '▸'; color: var(--gold); font-size: 0.7rem; margin-top: 0.25rem; flex-shrink: 0;
+}
+.doc-link {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 1rem 1.2rem; background: var(--white);
+  border: 1px solid rgba(92,58,30,0.12); margin-bottom: 0.6rem;
+  text-decoration: none; transition: border-color 0.2s, background 0.2s;
+}
+.doc-link:hover { border-color: var(--gold); background: rgba(232,213,176,0.2); }
+.doc-icon { font-size: 1.3rem; }
+.doc-info { flex: 1; }
+.doc-name { font-size: 0.88rem; font-weight: 600; color: var(--walnut); }
+.doc-size { font-size: 0.72rem; color: var(--bark); margin-top: 0.1rem; }
+.doc-dl { font-size: 0.72rem; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ══════════════════════════════════════
+   PAGE: SUBIECTE & REZULTATE
+══════════════════════════════════════ */
+.tabs { display: flex; border-bottom: 1px solid rgba(92,58,30,0.15); margin-bottom: 2rem; }
+.tab-btn {
+  padding: 0.8rem 1.5rem; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  border: none; background: transparent; color: var(--bark);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--oak); }
+.tab-btn.active { color: var(--oak); border-bottom-color: var(--gold); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.subject-card {
+  background: var(--white); border: 1px solid rgba(92,58,30,0.1);
+  padding: 1.5rem; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  transition: box-shadow 0.2s;
+}
+.subject-card:hover { box-shadow: 0 8px 24px rgba(59,32,16,0.08); }
+.subject-icon { font-size: 1.8rem; flex-shrink: 0; }
+.subject-info { flex: 1; }
+.subject-info h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--walnut); margin-bottom: 0.3rem; }
+.subject-info p { font-size: 0.82rem; color: var(--bark); }
+.subject-status {
+  font-size: 0.7rem; padding: 0.3rem 0.8rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+}
+.status-available { background: #e8f5e9; color: #2e7d32; }
+.status-pending { background: var(--grain); color: var(--oak); }
+
+.rezultate-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid rgba(92,58,30,0.1); }
+.rezultate-table th { background: var(--walnut); color: var(--gold); padding: 0.85rem 1.2rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; }
+.rezultate-table td { padding: 0.85rem 1.2rem; font-size: 0.88rem; border-bottom: 1px solid rgba(92,58,30,0.07); }
+.rezultate-table tr:last-child td { border-bottom: none; }
+.rezultate-table tr:hover td { background: rgba(232,213,176,0.3); }
+.loc-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%; font-weight: 700; font-size: 0.85rem;
+}
+.loc-1 { background: #FFD700; color: #5C3A1E; }
+.loc-2 { background: #C0C0C0; color: #333; }
+.loc-3 { background: #CD7F32; color: #fff; }
+.loc-other { background: var(--grain); color: var(--oak); }
+.nota-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--walnut); }
+
+/* ══════════════════════════════════════
+   PAGE: DESFĂȘURARE
+══════════════════════════════════════ */
+.timeline { position: relative; margin-top: 2rem; }
+.timeline::before {
+  content: ''; position: absolute; left: 130px; top: 0; bottom: 0;
+  width: 1px; background: rgba(92,58,30,0.15);
+}
+.tl-item {
+  display: flex; gap: 2.5rem; padding: 1.8rem 0;
+  border-bottom: 1px solid rgba(92,58,30,0.06);
+  opacity: 0; transform: translateX(-16px); transition: all 0.5s;
+}
+.tl-item.visible { opacity: 1; transform: none; }
+.tl-date { min-width: 110px; text-align: right; font-size: 0.78rem; font-weight: 600; color: var(--gold); padding-top: 0.2rem; letter-spacing: 0.04em; }
+.tl-dot { min-width: 20px; padding-top: 0.4rem; }
+.tl-dot::before {
+  content: ''; display: block; width: 9px; height: 9px;
+  background: var(--gold); border-radius: 50%; margin-left: 6px;
+  position: relative; z-index: 1;
+}
+.tl-body h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--walnut); margin-bottom: 0.3rem; }
+.tl-body p { font-size: 0.85rem; color: var(--bark); line-height: 1.65; }
+.tl-tag {
+  display: inline-block; margin-top: 0.5rem; font-size: 0.68rem;
+  padding: 0.2rem 0.65rem; background: var(--grain); color: var(--oak);
+  letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+}
+
+/* day headers */
+.tl-day-header {
+  background: var(--walnut); color: var(--gold);
+  padding: 0.7rem 1.5rem; margin: 2rem 0 0;
+  font-family: 'Playfair Display', serif; font-size: 1rem;
+  display: inline-block;
+}
+
+/* ══════════════════════════════════════
+   PAGE: GALERIE
+══════════════════════════════════════ */
+.gallery-filter { display: flex; gap: 0.6rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+}
+.gallery-item {
+  position: relative; overflow: hidden; cursor: pointer;
+  background: var(--grain); aspect-ratio: 4/3;
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.gallery-placeholder {
+  width: 100%; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.5rem;
+  background: linear-gradient(135deg, var(--grain) 0%, var(--bark) 100%);
+  transition: transform 0.4s;
+}
+.gallery-item:hover .gallery-placeholder { transform: scale(1.04); }
+.gallery-placeholder span { font-size: 2rem; opacity: 0.5; }
+.gallery-placeholder p { font-size: 0.75rem; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; text-transform: uppercase; }
+.gallery-overlay {
+  position: absolute; inset: 0; background: rgba(46,26,14,0);
+  display: flex; align-items: flex-end; padding: 1rem;
+  transition: background 0.3s;
+}
+.gallery-item:hover .gallery-overlay { background: rgba(46,26,14,0.5); }
+.gallery-caption { font-size: 0.8rem; color: var(--cream); opacity: 0; transition: opacity 0.3s; font-weight: 500; }
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+/* ══════════════════════════════════════
+   PAGE: SPONSORI
+══════════════════════════════════════ */
+.sponsor-tiers { display: flex; flex-direction: column; gap: 3rem; margin-top: 2rem; }
+.tier-label {
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.7rem;
+}
+.tier-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.2; }
+.tier-aur .tier-label { color: #B8860B; }
+.tier-argint .tier-label { color: #708090; }
+.tier-bronz .tier-label { color: #8B4513; }
+.tier-parteneri .tier-label { color: var(--bark); }
+
+.sponsor-grid { display: grid; gap: 1rem; }
+.tier-aur .sponsor-grid { grid-template-columns: repeat(2, 1fr); }
+.tier-argint .sponsor-grid, .tier-bronz .sponsor-grid { grid-template-columns: repeat(3, 1fr); }
+.tier-parteneri .sponsor-grid { grid-template-columns: repeat(4, 1fr); }
+
+.sponsor-card {
+  border: 1px solid rgba(92,58,30,0.12); background: var(--white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.8rem; padding: 2rem 1rem; transition: box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.sponsor-card:hover { box-shadow: 0 8px 24px rgba(59,32,16,0.1); border-color: var(--gold); }
+.tier-aur .sponsor-card { padding: 3rem 2rem; }
+.sponsor-logo { font-size: 2.5rem; }
+.tier-aur .sponsor-logo { font-size: 3.5rem; }
+.sponsor-name { font-size: 0.85rem; font-weight: 700; color: var(--walnut); text-align: center; }
+.sponsor-type { font-size: 0.7rem; color: var(--bark); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.sponsor-cta {
+  background: var(--grain); padding: 2.5rem; text-align: center; margin-top: 3rem;
+}
+.sponsor-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--walnut); margin-bottom: 0.6rem; }
+.sponsor-cta p { font-size: 0.88rem; color: var(--bark); margin-bottom: 1.5rem; }
+
+/* ══════════════════════════════════════
+   PAGE: CONTACT
+══════════════════════════════════════ */
+.contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.contact-icon {
+  width: 44px; height: 44px; background: var(--walnut);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0; color: var(--gold);
+}
+.contact-item h4 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bark); margin-bottom: 0.3rem; }
+.contact-item p { font-size: 0.92rem; color: var(--walnut); font-weight: 500; line-height: 1.55; }
+.contact-item a { color: var(--oak); text-decoration: none; }
+.contact-item a:hover { color: var(--gold); }
+
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bark); }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: var(--white); border: 1px solid rgba(92,58,30,0.2);
+  padding: 0.75rem 1rem; font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif; color: var(--text);
+  outline: none; transition: border-color 0.2s;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.btn-send {
+  background: var(--walnut); color: var(--cream); border: none;
+  padding: 0.9rem 2rem; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-send:hover { background: var(--oak); }
+.form-success {
+  display: none; background: #e8f5e9; border: 1px solid #a5d6a7;
+  padding: 1rem 1.5rem; font-size: 0.88rem; color: #2e7d32; margin-top: 0.5rem;
+}
+
+/* ── FOOTER ────────────────────────── */
+footer {
+  background: var(--walnut); padding: 2.5rem 6vw;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1.5rem;
+  border-top: 1px solid rgba(212,160,23,0.15);
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--cream); font-weight: 700; }
+.footer-logo span { color: var(--gold); }
+.footer-links { display: flex; gap: 1.5rem; list-style: none; }
+.footer-links a { font-size: 0.78rem; color: rgba(245,237,216,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 0.72rem; color: rgba(245,237,216,0.25); }
+
+/* ── REVEAL ──────────────────────────── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── ANIMATIONS ─────────────────────── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+
+/* ── RESPONSIVE ─────────────────────── */
+@media (max-width: 1024px) {
+  .nav-menu { display: none; }
+  .hamburger { display: flex; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .comisii-grid { grid-template-columns: 1fr; }
+  .info-cols { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:first-child { grid-column: span 1; grid-row: span 1; }
+  .tier-aur .sponsor-grid { grid-template-columns: 1fr; }
+  .tier-argint .sponsor-grid, .tier-bronz .sponsor-grid { grid-template-columns: repeat(2, 1fr); }
+  .tier-parteneri .sponsor-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .hero-stats { position: static; margin-top: 2.5rem; flex-wrap: wrap; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { aspect-ratio: 4/3; }
+  footer { flex-direction: column; text-align: center; }
+  .timeline::before { left: 90px; }
+  .tl-date { min-width: 80px; font-size: 0.7rem; }
+  .form-row-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="showPage('acasa')" href="#">
+      Olimpiada Națională
+      <span>Fabricarea Produselor din Lemn · 2025</span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#" onclick="showPage('acasa')" id="nav-acasa" class="active">Acasă</a></li>
+      <li><a href="#" onclick="showPage('comisii')" id="nav-comisii">Comisii</a></li>
+      <li><a href="#" onclick="showPage('concurenti')" id="nav-concurenti">Concurenți</a></li>
+      <li><a href="#" onclick="showPage('informatii')" id="nav-informatii">Informații</a></li>
+      <li><a href="#" onclick="showPage('subiecte')" id="nav-subiecte">Subiecte & Rezultate</a></li>
+      <li><a href="#" onclick="showPage('desfasurare')" id="nav-desfasurare">Desfășurare</a></li>
+      <li><a href="#" onclick="showPage('galerie')" id="nav-galerie">Galerie</a></li>
+      <li><a href="#" onclick="showPage('sponsori')" id="nav-sponsori">Sponsori</a></li>
+      <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('acasa');toggleMobile()">🏠 Acasă</a>
+  <a href="#" onclick="showPage('comisii');toggleMobile()">👥 Comisii</a>
+  <a href="#" onclick="showPage('concurenti');toggleMobile()">🏆 Concurenți</a>
+  <a href="#" onclick="showPage('informatii');toggleMobile()">📋 Informații</a>
+  <a href="#" onclick="showPage('subiecte');toggleMobile()">📄 Subiecte & Rezultate</a>
+  <a href="#" onclick="showPage('desfasurare');toggleMobile()">📅 Desfășurare</a>
+  <a href="#" onclick="showPage('galerie');toggleMobile()">🖼️ Galerie</a>
+  <a href="#" onclick="showPage('sponsori');toggleMobile()">🤝 Sponsori</a>
+  <a href="#" onclick="showPage('contact');toggleMobile()">📞 Contact</a>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: ACASĂ
+══════════════════════════════════ -->
+<div class="page active" id="page-acasa">
+
+  <!-- Announce bar -->
+  <div class="announce">
+    <p>📢 Termenul de înscriere: <strong>30 Aprilie 2025</strong> · Olimpiada se desfășoară în perioada 12–14 Mai 2025</p>
+    <a href="#" onclick="showPage('contact')">Contactează-ne →</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <svg class="hero-rings" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="196" stroke="#C68B40" stroke-width="0.8"/>
+      <circle cx="200" cy="200" r="172" stroke="#C68B40" stroke-width="1.2"/>
+      <circle cx="200" cy="200" r="148" stroke="#C68B40" stroke-width="0.8"/>
+      <circle cx="200" cy="200" r="122" stroke="#C68B40" stroke-width="1.6"/>
+      <circle cx="200" cy="200" r="97" stroke="#C68B40" stroke-width="0.8"/>
+      <circle cx="200" cy="200" r="73" stroke="#C68B40" stroke-width="1.2"/>
+      <circle cx="200" cy="200" r="50" stroke="#C68B40" stroke-width="0.8"/>
+      <circle cx="200" cy="200" r="28" stroke="#C68B40" stroke-width="1.6"/>
+      <circle cx="200" cy="200" r="10" fill="#C68B40" opacity="0.4"/>
+      <path d="M4 200 Q200 178 396 200" stroke="#C68B40" stroke-width="0.4" fill="none"/>
+      <path d="M4 215 Q200 195 396 215" stroke="#C68B40" stroke-width="0.4" fill="none"/>
+      <path d="M4 185 Q200 165 396 185" stroke="#C68B40" stroke-width="0.4" fill="none"/>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Ediția a XXXII-a · 2025</div>
+      <h1>Olimpiada<br>Națională de<br><em>Fabricarea</em><br>Produselor din Lemn</h1>
+      <p class="hero-desc">Concurs de excelență pentru elevii care transformă lemnul în artă. Măiestrie, precizie și pasiune pentru meșteșugul tradițional românesc.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-gold" onclick="showPage('informatii')">Informații & Regulament</a>
+        <a href="#" class="btn btn-outline-light" onclick="showPage('concurenti')">Lista concurenților</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">42</span><span class="stat-label">Județe</span></div>
+      <div class="stat"><span class="stat-num">380+</span><span class="stat-label">Elevi înscriși</span></div>
+      <div class="stat"><span class="stat-num">18</span><span class="stat-label">Probe tehnice</span></div>
+    </div>
+  </section>
+
+  <div class="wood-divider"></div>
+
+  <!-- Quick links -->
+  <section class="section section-alt">
+    <div class="reveal">
+      <div class="section-label">Acces rapid</div>
+      <h2 class="section-title">Ce cauți <em>astăzi?</em></h2>
+    </div>
+    <div class="quick-grid reveal">
+      <div class="quick-card" onclick="showPage('subiecte')">
+        <div class="qc-icon">📄</div>
+        <div class="qc-title">Subiecte & Bareme</div>
+        <div class="qc-desc">Descarcă subiectele și baremele de evaluare pentru toate probele.</div>
+      </div>
+      <div class="quick-card" onclick="showPage('subiecte')">
+        <div class="qc-icon">🏆</div>
+        <div class="qc-title">Rezultate</div>
+        <div class="qc-desc">Clasamentele finale și rezultatele individuale ale concurenților.</div>
+      </div>
+      <div class="quick-card" onclick="showPage('desfasurare')">
+        <div class="qc-icon">📅</div>
+        <div class="qc-title">Program detaliat</div>
+        <div class="qc-desc">Orar complet pe zile, ore și săli de desfășurare a probelor.</div>
+      </div>
+      <div class="quick-card" onclick="showPage('informatii')">
+        <div class="qc-icon">📋</div>
+        <div class="qc-title">Regulament</div>
+        <div class="qc-desc">Regulamentul olimpiadei, criterii de participare și fișa postului.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <ul class="footer-links">
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      <li><a href="#" onclick="showPage('informatii')">Informații</a></li>
+      <li><a href="#" onclick="showPage('sponsori')">Sponsori</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Ministerul Educației · Olimpiada Națională de Fabricarea Produselor din Lemn</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: COMISII
+══════════════════════════════════ -->
+<div class="page" id="page-comisii">
+  <div class="page-banner">
+    <div class="banner-label">Structura organizatorică</div>
+    <h1>Comisiile <em>Olimpiadei</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="comisii-grid">
+
+      <!-- Comisia Națională -->
+      <div class="comisie-card reveal">
+        <div class="comisie-header">
+          <div class="comisie-num">01</div>
+          <h3>Comisia Națională de Organizare</h3>
+        </div>
+        <div class="comisie-body">
+          <div class="member-row">
+            <div class="member-avatar">👨‍🏫</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Dr. Ion Popescu</div>
+              <div class="member-role">Inspector General ISJ Suceava</div>
+            </div>
+            <span class="member-badge presedinte">Președinte</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">👩‍🏫</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Maria Ionescu</div>
+              <div class="member-role">Inspector Tehnic MEC</div>
+            </div>
+            <span class="member-badge">Vicepreș.</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">👨‍💼</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Gheorghe Munteanu</div>
+              <div class="member-role">Secretar comisie</div>
+            </div>
+            <span class="member-badge">Secretar</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">👩‍💼</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Elena Dinu</div>
+              <div class="member-role">Responsabil logistică</div>
+            </div>
+            <span class="member-badge">Membru</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comisia de Evaluare -->
+      <div class="comisie-card reveal">
+        <div class="comisie-header">
+          <div class="comisie-num">02</div>
+          <h3>Comisia de Evaluare – Probe Practice</h3>
+        </div>
+        <div class="comisie-body">
+          <div class="member-row">
+            <div class="member-avatar">🔧</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Ing. Vasile Coman</div>
+              <div class="member-role">Liceul Forestier Câmpulung Md.</div>
+            </div>
+            <span class="member-badge presedinte">Președinte</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">🔧</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Ing. Mihai Rusu</div>
+              <div class="member-role">Liceul Tehnic Brașov</div>
+            </div>
+            <span class="member-badge">Evaluator</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">🔧</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Ing. Anca Moldovan</div>
+              <div class="member-role">Liceul Industrial Reghin</div>
+            </div>
+            <span class="member-badge">Evaluator</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">🔧</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Ing. Dan Chiriac</div>
+              <div class="member-role">Colegiul Tehnic Iași</div>
+            </div>
+            <span class="member-badge">Evaluator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comisia Teoretică -->
+      <div class="comisie-card reveal">
+        <div class="comisie-header">
+          <div class="comisie-num">03</div>
+          <h3>Comisia de Evaluare – Probe Teoretice</h3>
+        </div>
+        <div class="comisie-body">
+          <div class="member-row">
+            <div class="member-avatar">📐</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Ing. Sorin Popa</div>
+              <div class="member-role">Universitatea Transilvania Brașov</div>
+            </div>
+            <span class="member-badge presedinte">Președinte</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">📐</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Dr. Cristina Florea</div>
+              <div class="member-role">Liceul Forestier Câmpulung Md.</div>
+            </div>
+            <span class="member-badge">Evaluator</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">📐</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Radu Nistor</div>
+              <div class="member-role">Colegiul Tehnic Piatra Neamț</div>
+            </div>
+            <span class="member-badge">Evaluator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comisia de Contestații -->
+      <div class="comisie-card reveal">
+        <div class="comisie-header">
+          <div class="comisie-num">04</div>
+          <h3>Comisia de Soluționare a Contestațiilor</h3>
+        </div>
+        <div class="comisie-body">
+          <div class="member-row">
+            <div class="member-avatar">⚖️</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Dr. Liviu Barbu</div>
+              <div class="member-role">Inspector MEC – Filiera Tehnologică</div>
+            </div>
+            <span class="member-badge presedinte">Președinte</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">⚖️</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Ing. Irina Stan</div>
+              <div class="member-role">Liceul Tehnologic Focșani</div>
+            </div>
+            <span class="member-badge">Membru</span>
+          </div>
+          <div class="member-row">
+            <div class="member-avatar">⚖️</div>
+            <div class="member-info">
+              <div class="member-name">Prof. Bogdan Luca</div>
+              <div class="member-role">Liceul Tehnic Cluj</div>
+            </div>
+            <span class="member-badge">Membru</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <ul class="footer-links">
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: CONCURENȚI
+══════════════════════════════════ -->
+<div class="page" id="page-concurenti">
+  <div class="page-banner">
+    <div class="banner-label">Participanți</div>
+    <h1>Lista <em>Concurenților</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="filter-bar">
+      <span class="filter-label">Filtrare:</span>
+      <button class="filter-btn active" onclick="filterTable('all',this)">Toți (24)</button>
+      <button class="filter-btn" onclick="filterTable('tamplarie',this)">Tâmplărie (10)</button>
+      <button class="filter-btn" onclick="filterTable('parchetar',this)">Parchetar (7)</button>
+      <button class="filter-btn" onclick="filterTable('masini',this)">Mașini-unelte (7)</button>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="concurenti-table" id="concurentiTable">
+      <thead>
+        <tr>
+          <th>Nr.</th>
+          <th>Nume și Prenume</th>
+          <th>Județ</th>
+          <th>Unitate Școlară</th>
+          <th>Calificare</th>
+          <th>Prof. Îndrumător</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="tamplarie"><td><span class="nr-badge">1</span></td><td>Andrei Constantin Vlad</td><td><span class="judet-tag">SV</span></td><td>Lic. Forestier Câmpulung Md.</td><td>Tâmplar universal</td><td>Prof. Mihai Rus</td></tr>
+        <tr data-cat="parchetar"><td><span class="nr-badge">2</span></td><td>Ioana Maria Dobre</td><td><span class="judet-tag">BV</span></td><td>Lic. Tehnic Brașov</td><td>Parchetar</td><td>Prof. Ana Moldovan</td></tr>
+        <tr data-cat="masini"><td><span class="nr-badge">3</span></td><td>Radu Florin Ionescu</td><td><span class="judet-tag">MS</span></td><td>Lic. Industrial Reghin</td><td>Operator mașini-unelte</td><td>Prof. Dan Chiriac</td></tr>
+        <tr data-cat="tamplarie"><td><span class="nr-badge">4</span></td><td>Elena Gabriela Popa</td><td><span class="judet-tag">IS</span></td><td>Col. Tehnic Iași</td><td>Tâmplar universal</td><td>Prof. Sorin Nică</td></tr>
+        <tr data-cat="tamplarie"><td><span class="nr-badge">5</span></td><td>Bogdan Alexandru Marin</td><td><span class="judet-tag">CJ</span></td><td>Lic. Tehnic Cluj</td><td>Tâmplar universal</td><td>Prof. Laura Bota</td></tr>
+        <tr data-cat="parchetar"><td><span class="nr-badge">6</span></td><td>Cristina Florentina Stan</td><td><span class="judet-tag">NT</span></td><td>Col. Tehnic Piatra Neamț</td><td>Parchetar</td><td>Prof. Mihai Lupu</td></tr>
+        <tr data-cat="masini"><td><span class="nr-badge">7</span></td><td>Alexandru George Matei</td><td><span class="judet-tag">VN</span></td><td>Lic. Tehnologic Focșani</td><td>Operator mașini-unelte</td><td>Prof. Ioana Dinu</td></tr>
+        <tr data-cat="tamplarie"><td><span class="nr-badge">8</span></td><td>Maria Daniela Coman</td><td><span class="judet-tag">AB</span></td><td>Col. Tehnic Alba Iulia</td><td>Tâmplar universal</td><td>Prof. Victor Moga</td></tr>
+        <tr data-cat="parchetar"><td><span class="nr-badge">9</span></td><td>Ștefan Mihai Lazăr</td><td><span class="judet-tag">PH</span></td><td>Lic. Tehnic Sinaia</td><td>Parchetar</td><td>Prof. Elena Vasile</td></tr>
+        <tr data-cat="masini"><td><span class="nr-badge">10</span></td><td>Ana Raluca Stoica</td><td><span class="judet-tag">GJ</span></td><td>Lic. Tehnic Târgu Jiu</td><td>Operator mașini-unelte</td><td>Prof. Liviu Preda</td></tr>
+        <tr data-cat="tamplarie"><td><span class="nr-badge">11</span></td><td>Ionuț Gabriel Neagu</td><td><span class="judet-tag">SB</span></td><td>Lic. Forestier Sibiu</td><td>Tâmplar universal</td><td>Prof. Dana Radu</td></tr>
+        <tr data-cat="parchetar"><td><span class="nr-badge">12</span></td><td>Laura Alexandra Dumitru</td><td><span class="judet-tag">DJ</span></td><td>Col. Tehnic Craiova</td><td>Parchetar</td><td>Prof. Marius Ene</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.82rem; color:var(--bark); margin-top:1rem;">* Lista completă va fi publicată după confirmarea tuturor delegațiilor județene.</p>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: INFORMAȚII
+══════════════════════════════════ -->
+<div class="page" id="page-informatii">
+  <div class="page-banner">
+    <div class="banner-label">Regulament și documente</div>
+    <h1>Informații <em>Generale</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="info-cols">
+      <div>
+        <div class="info-block reveal">
+          <h3>📌 Date generale</h3>
+          <ul>
+            <li>Concurs de nivel național, conform OMEC nr. 3.035/2025</li>
+            <li>Filiera tehnologică, domeniu: Fabricarea produselor din lemn</li>
+            <li>Participanți: elevi clasele IX–XII, câte un elev pe calificare / județ</li>
+            <li>Locație: Liceul Tehnologic Forestier, Câmpulung Moldovenesc, jud. Suceava</li>
+            <li>Perioada: 12–14 Mai 2025</li>
+          </ul>
+        </div>
+        <div class="info-block reveal">
+          <h3>🎓 Calificări eligibile</h3>
+          <ul>
+            <li>Tâmplar universal</li>
+            <li>Parchetar</li>
+            <li>Operator mașini-unelte pentru prelucrarea lemnului</li>
+            <li>Tapițer-decorator</li>
+          </ul>
+        </div>
+        <div class="info-block reveal">
+          <h3>🏅 Premii și distincții</h3>
+          <ul>
+            <li>Premiul I, II, III + Mențiune la fiecare calificare</li>
+            <li>Diplome naționale semnate de Ministrul Educației</li>
+            <li>Burse de studiu pentru locurile I–III (parteneri sponsori)</li>
+            <li>Trofee și medalii individuale</li>
+            <li>Premierea profesorilor îndrumători</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="info-block reveal">
+          <h3>📄 Documente de descărcat</h3>
+          <a class="doc-link" href="#">
+            <span class="doc-icon">📑</span>
+            <div class="doc-info">
+              <div class="doc-name">Regulamentul Olimpiadei 2025</div>
+              <div class="doc-size">PDF · 245 KB</div>
+            </div>
+            <span class="doc-dl">↓ Descarcă</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-icon">📋</span>
+            <div class="doc-info">
+              <div class="doc-name">Fișa de înscriere delegație județeană</div>
+              <div class="doc-size">DOCX · 48 KB</div>
+            </div>
+            <span class="doc-dl">↓ Descarcă</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-icon">🗂️</span>
+            <div class="doc-info">
+              <div class="doc-name">Program detaliat zilele 1–3</div>
+              <div class="doc-size">PDF · 128 KB</div>
+            </div>
+            <span class="doc-dl">↓ Descarcă</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-icon">🏨</span>
+            <div class="doc-info">
+              <div class="doc-name">Informații cazare și masă</div>
+              <div class="doc-size">PDF · 92 KB</div>
+            </div>
+            <span class="doc-dl">↓ Descarcă</span>
+          </a>
+          <a class="doc-link" href="#">
+            <span class="doc-icon">🗺️</span>
+            <div class="doc-info">
+              <div class="doc-name">Harta locației și acces rutier</div>
+              <div class="doc-size">PDF · 3.1 MB</div>
+            </div>
+            <span class="doc-dl">↓ Descarcă</span>
+          </a>
+        </div>
+
+        <div class="info-block reveal">
+          <h3>⚠️ Reguli de participare</h3>
+          <ul>
+            <li>Fiecare județ poate trimite câte un concurent per calificare</li>
+            <li>Fișa de înscriere se trimite până la <strong>30 Aprilie 2025</strong></li>
+            <li>Echipamentul de protecție individual este obligatoriu la probele practice</li>
+            <li>Sunt interzise telefoanele și dispozitivele electronice în timpul probelor</li>
+            <li>Contestațiile se depun în maxim 1h după afișarea rezultatelor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: SUBIECTE & REZULTATE
+══════════════════════════════════ -->
+<div class="page" id="page-subiecte">
+  <div class="page-banner">
+    <div class="banner-label">Probe de concurs</div>
+    <h1>Subiecte, Bareme <em>& Rezultate</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('subiecte-tab', this)">Subiecte & Bareme</button>
+      <button class="tab-btn" onclick="switchTab('rezultate-tab', this)">Rezultate</button>
+    </div>
+
+    <div class="tab-panel active" id="subiecte-tab">
+      <div class="subject-card reveal">
+        <span class="subject-icon">📐</span>
+        <div class="subject-info">
+          <h4>Proba 1 – Desen Tehnic de Specialitate</h4>
+          <p>Teorie · 90 minute · Toate calificările</p>
+        </div>
+        <span class="subject-status status-available">Disponibil</span>
+      </div>
+      <div class="subject-card reveal">
+        <span class="subject-icon">🔬</span>
+        <div class="subject-info">
+          <h4>Proba 2 – Tehnologia Fabricării Produselor din Lemn</h4>
+          <p>Teorie · 120 minute · Toate calificările</p>
+        </div>
+        <span class="subject-status status-available">Disponibil</span>
+      </div>
+      <div class="subject-card reveal">
+        <span class="subject-icon">🔧</span>
+        <div class="subject-info">
+          <h4>Proba 3 – Prelucrare la Mașini-Unelte</h4>
+          <p>Practică · 180 minute · Operator mașini-unelte</p>
+        </div>
+        <span class="subject-status status-pending">În curs</span>
+      </div>
+      <div class="subject-card reveal">
+        <span class="subject-icon">🪑</span>
+        <div class="subject-info">
+          <h4>Proba 4 – Asamblare și Finisare Produs</h4>
+          <p>Practică · 240 minute · Tâmplar universal / Parchetar</p>
+        </div>
+        <span class="subject-status status-pending">În curs</span>
+      </div>
+      <div class="subject-card reveal">
+        <span class="subject-icon">🎨</span>
+        <div class="subject-info">
+          <h4>Proba 5 – Design și Estetică Industrială</h4>
+          <p>Proiect · 60 minute · Toate calificările</p>
+        </div>
+        <span class="subject-status status-pending">Indisponibil</span>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="rezultate-tab">
+      <div style="overflow-x:auto;">
+      <table class="rezultate-table">
+        <thead>
+          <tr>
+            <th>Loc</th>
+            <th>Concurent</th>
+            <th>Județ</th>
+            <th>Calificare</th>
+            <th>Notă</th>
+            <th>Distincție</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="loc-badge loc-1">1</span></td>
+            <td><strong>Andrei Constantin Vlad</strong></td>
+            <td><span class="judet-tag">SV</span></td>
+            <td>Tâmplar universal</td>
+            <td><span class="nota-val">9.85</span></td>
+            <td><span class="medal">🥇</span> Premiul I</td>
+          </tr>
+          <tr>
+            <td><span class="loc-badge loc-2">2</span></td>
+            <td><strong>Elena Gabriela Popa</strong></td>
+            <td><span class="judet-tag">IS</span></td>
+            <td>Tâmplar universal</td>
+            <td><span class="nota-val">9.60</span></td>
+            <td><span class="medal">🥈</span> Premiul II</td>
+          </tr>
+          <tr>
+            <td><span class="loc-badge loc-3">3</span></td>
+            <td><strong>Bogdan Alexandru Marin</strong></td>
+            <td><span class="judet-tag">CJ</span></td>
+            <td>Tâmplar universal</td>
+            <td><span class="nota-val">9.40</span></td>
+            <td><span class="medal">🥉</span> Premiul III</td>
+          </tr>
+          <tr>
+            <td><span class="loc-badge loc-other">4</span></td>
+            <td>Maria Daniela Coman</td>
+            <td><span class="judet-tag">AB</span></td>
+            <td>Tâmplar universal</td>
+            <td><span class="nota-val">9.10</span></td>
+            <td>Mențiune</td>
+          </tr>
+          <tr>
+            <td><span class="loc-badge loc-1">1</span></td>
+            <td><strong>Ioana Maria Dobre</strong></td>
+            <td><span class="judet-tag">BV</span></td>
+            <td>Parchetar</td>
+            <td><span class="nota-val">9.75</span></td>
+            <td><span class="medal">🥇</span> Premiul I</td>
+          </tr>
+          <tr>
+            <td><span class="loc-badge loc-2">2</span></td>
+            <td><strong>Cristina Florentina Stan</strong></td>
+            <td><span class="judet-tag">NT</span></td>
+            <td>Parchetar</td>
+            <td><span class="nota-val">9.50</span></td>
+            <td><span class="medal">🥈</span> Premiul II</td>
+          </tr>
+          <tr>
+            <td><span class="loc-badge loc-1">1</span></td>
+            <td><strong>Radu Florin Ionescu</strong></td>
+            <td><span class="judet-tag">MS</span></td>
+            <td>Operator mașini-unelte</td>
+            <td><span class="nota-val">9.90</span></td>
+            <td><span class="medal">🥇</span> Premiul I</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="font-size:0.82rem; color:var(--bark); margin-top:1rem;">* Rezultatele sunt provizorii până la soluționarea eventualelor contestații.</p>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: DESFĂȘURARE
+══════════════════════════════════ -->
+<div class="page" id="page-desfasurare">
+  <div class="page-banner">
+    <div class="banner-label">Calendar complet</div>
+    <h1>Programul de <em>Desfășurare</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <p style="font-size:0.92rem; color:var(--bark); line-height:1.7; margin-bottom:0.5rem;">
+      Olimpiada se desfășoară pe parcursul a <strong>3 zile</strong>, în perioada <strong>12–14 Mai 2025</strong>, la Liceul Tehnologic Forestier din Câmpulung Moldovenesc, județul Suceava.
+    </p>
+
+    <div class="tl-day-header">📅 Ziua 1 – Luni, 12 Mai 2025</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">08:00–12:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Sosire delegații și cazare</h4><p>Primirea delegațiilor județene, înregistrarea participanților, distribuirea legitimațiilor și a materialelor de concurs.</p><span class="tl-tag">Secretariat</span></div></div>
+      <div class="tl-item"><div class="tl-date">12:00–13:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Prânz</h4><p>Masa de prânz la cantina liceului pentru toți participanții și însoțitorii.</p><span class="tl-tag">Cantina liceului</span></div></div>
+      <div class="tl-item"><div class="tl-date">13:00–14:30</div><div class="tl-dot"></div><div class="tl-body"><h4>Vizita atelierelor și familiarizarea cu echipamentele</h4><p>Participanții vizitează atelierele de lucru, mașinile disponibile și se familiarizează cu spațiile de concurs.</p><span class="tl-tag">Ateliere tehnice</span></div></div>
+      <div class="tl-item"><div class="tl-date">15:00–16:30</div><div class="tl-dot"></div><div class="tl-body"><h4>Festivitatea de deschidere</h4><p>Ceremonie oficială de deschidere, prezentarea regulamentului, cuvântul reprezentanților MEC și ai ISJ Suceava.</p><span class="tl-tag">Sala de festivități</span></div></div>
+      <div class="tl-item"><div class="tl-date">19:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Cina și program cultural</h4><p>Cina festivă urmată de un scurt program artistic al liceului gazdă.</p></div></div>
+    </div>
+
+    <div class="tl-day-header" style="margin-top:3rem;">📅 Ziua 2 – Marți, 13 Mai 2025</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">07:30–08:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Mic dejun</h4><p>Servit la cantina liceului.</p></div></div>
+      <div class="tl-item"><div class="tl-date">08:00–09:30</div><div class="tl-dot"></div><div class="tl-body"><h4>Proba teoretică – Desen Tehnic</h4><p>Desfășurare în săli separate, supraveghere strictă conform regulamentului. Lucrări anonimizate.</p><span class="tl-tag">Săli de clasă</span></div></div>
+      <div class="tl-item"><div class="tl-date">09:45–11:45</div><div class="tl-dot"></div><div class="tl-body"><h4>Proba teoretică – Tehnologie</h4><p>Noțiuni de teoria lemnului, proprietăți fizico-mecanice, procese tehnologice.</p><span class="tl-tag">Săli de clasă</span></div></div>
+      <div class="tl-item"><div class="tl-date">13:00–17:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Probe practice – Etapa I</h4><p>Operații la mașini-unelte, tăiere și prelucrare repere. Evaluare continuă de către comisie.</p><span class="tl-tag">Ateliere tehnice</span></div></div>
+      <div class="tl-item"><div class="tl-date">18:00–19:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Afișare rezultate probe teoretice</h4><p>Rezultate provizorii și depunere contestații (1h).</p><span class="tl-tag">Avizier secretariat</span></div></div>
+    </div>
+
+    <div class="tl-day-header" style="margin-top:3rem;">📅 Ziua 3 – Miercuri, 14 Mai 2025</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">08:00–12:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Probe practice – Etapa II (Asamblare & Finisare)</h4><p>Asamblarea produsului, aplicarea finisajelor, control de calitate și predarea lucrărilor.</p><span class="tl-tag">Ateliere tehnice</span></div></div>
+      <div class="tl-item"><div class="tl-date">12:00–13:30</div><div class="tl-dot"></div><div class="tl-body"><h4>Proba de design și prezentare orală</h4><p>Fiecare concurent prezintă proiectul de design în fața comisiei. Max. 10 minute / concurent.</p><span class="tl-tag">Sala de conferințe</span></div></div>
+      <div class="tl-item"><div class="tl-date">14:00–16:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Deliberare comisie și finalizare rezultate</h4><p>Calculul notelor finale, soluționarea contestațiilor rămase, validarea clasamentelor.</p></div></div>
+      <div class="tl-item"><div class="tl-date">17:00–18:30</div><div class="tl-dot"></div><div class="tl-body"><h4>🏆 Festivitatea de premiere</h4><p>Decernarea premiilor I, II, III și a mențiunilor. Premierea profesorilor îndrumători. Momentul fotografic oficial.</p><span class="tl-tag">Sala de festivități</span></div></div>
+      <div class="tl-item"><div class="tl-date">19:00</div><div class="tl-dot"></div><div class="tl-body"><h4>Cina de gală și plecare delegații</h4><p>Cina festivă de încheiere a olimpiadei.</p></div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: GALERIE
+══════════════════════════════════ -->
+<div class="page" id="page-galerie">
+  <div class="page-banner">
+    <div class="banner-label">Fotografii și momente</div>
+    <h1>Galeria <em>Olimpiadei</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="gallery-filter">
+      <span class="filter-label">Album:</span>
+      <button class="filter-btn active">Toate</button>
+      <button class="filter-btn">Ediția 2024</button>
+      <button class="filter-btn">Ediția 2023</button>
+      <button class="filter-btn">Probe practice</button>
+      <button class="filter-btn">Premiere</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #5C3A1E 0%, #8B6040 100%);">
+          <span>🏆</span><p>Festivitate premiere 2024</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Festivitatea de premiere – Ediția 2024</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #3B2010 0%, #5C3A1E 100%);">
+          <span>🔧</span><p>Probe practice</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Probe practice la mașini-unelte</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #C68B40 0%, #D4A017 100%);">
+          <span>🪑</span><p>Produse realizate</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Lucrări practice – Asamblare mobilier</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #8B6040 0%, #C68B40 100%);">
+          <span>📐</span><p>Probe teoretice</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Probe teoretice desen tehnic</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #2E1A0E 0%, #3B2010 100%);">
+          <span>🌲</span><p>Locația gazdă</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Liceul Forestier Câmpulung Moldovenesc</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #5C3A1E 0%, #2E1A0E 100%);">
+          <span>🎓</span><p>Deschidere oficială</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Festivitatea de deschidere 2024</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #D4A017 0%, #C68B40 100%);">
+          <span>🥇</span><p>Câștigători 2024</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Câștigătorii ediției 2024</div></div>
+      </div>
+    </div>
+    <p style="font-size:0.82rem; color:var(--bark); margin-top:1.5rem; text-align:center;">📸 Fotografiile ediției 2025 vor fi publicate după desfășurarea olimpiadei.</p>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: SPONSORI
+══════════════════════════════════ -->
+<div class="page" id="page-sponsori">
+  <div class="page-banner">
+    <div class="banner-label">Parteneri și susținători</div>
+    <h1>Sponsorii <em>Olimpiadei</em></h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="sponsor-tiers">
+
+      <div class="tier-aur">
+        <div class="tier-label">🥇 Sponsori Aur</div>
+        <div class="sponsor-grid">
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🌲</div>
+            <div class="sponsor-name">RomSilva – Regia Națională a Pădurilor</div>
+            <div class="sponsor-type">Sponsor principal</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🪵</div>
+            <div class="sponsor-name">Holzindustrie Schweighofer</div>
+            <div class="sponsor-type">Sponsor principal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-argint">
+        <div class="tier-label">🥈 Sponsori Argint</div>
+        <div class="sponsor-grid">
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🔩</div>
+            <div class="sponsor-name">Felder Group România</div>
+            <div class="sponsor-type">Echipamente tehnice</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🏗️</div>
+            <div class="sponsor-name">Kronospan România</div>
+            <div class="sponsor-type">Materiale de construcții</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🛠️</div>
+            <div class="sponsor-name">Egger România</div>
+            <div class="sponsor-type">Furnizor materiale</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-bronz">
+        <div class="tier-label">🥉 Sponsori Bronz</div>
+        <div class="sponsor-grid">
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🎨</div>
+            <div class="sponsor-name">Bona România</div>
+            <div class="sponsor-type">Lacuri și finisaje</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">⚙️</div>
+            <div class="sponsor-name">Leitz Tooling România</div>
+            <div class="sponsor-type">Scule și accesorii</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">📦</div>
+            <div class="sponsor-name">Hafele România</div>
+            <div class="sponsor-type">Feronerie mobilier</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-parteneri">
+        <div class="tier-label">🤝 Parteneri instituționali</div>
+        <div class="sponsor-grid">
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🏛️</div>
+            <div class="sponsor-name">Ministerul Educației</div>
+            <div class="sponsor-type">Partener instituțional</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🌍</div>
+            <div class="sponsor-name">ISJ Suceava</div>
+            <div class="sponsor-type">Partener organizatoric</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🎓</div>
+            <div class="sponsor-name">Univ. Transilvania Brașov</div>
+            <div class="sponsor-type">Partener academic</div>
+          </div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo">🏭</div>
+            <div class="sponsor-name">APMR</div>
+            <div class="sponsor-type">Asociație profesională</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sponsor-cta reveal">
+      <h3>Deveniți sponsor al olimpiadei!</h3>
+      <p>Susțineți viitoarea generație de specialiști în industria lemnului. Pachete de sponsorizare disponibile pentru companii din industrie.</p>
+      <a href="#" class="btn btn-gold" onclick="showPage('contact')">Contactați-ne pentru detalii</a>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <p class="footer-copy">© 2025 Ministerul Educației</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-banner">
+    <div class="banner-label">Ia legătura cu noi</div>
+    <h1><em>Contact</em> & Informații</h1>
+  </div>
+  <div class="wood-divider"></div>
+  <section class="section">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Adresă</h4>
+            <p>Liceul Tehnologic Forestier<br>Str. Calea Bucovinei nr. 5<br>Câmpulung Moldovenesc, Suceava</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:olimpiada.lemn@edu.ro">olimpiada.lemn@edu.ro</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Telefon</h4>
+            <p><a href="tel:+40230000000">0230 XXX XXX</a> (Secretariat liceu)<br><a href="tel:+40230000001">0230 XXX XX1</a> (Comisie olimpiadă)</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Program relații cu publicul</h4>
+            <p>Luni–Vineri: 08:00–16:00</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">👤</div>
+          <div>
+            <h4>Persoană de contact</h4>
+            <p>Prof. Ion Popescu – Responsabil olimpiadă<br><a href="mailto:i.popescu@liceulforestier.ro">i.popescu@liceulforestier.ro</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--walnut); margin-bottom:1.5rem;">Trimite un mesaj</h3>
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Nume</label>
+              <input type="text" placeholder="Prenume Nume" required>
+            </div>
+            <div class="form-group">
+              <label>Județ</label>
+              <input type="text" placeholder="ex. Suceava">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@exemplu.ro" required>
+          </div>
+          <div class="form-group">
+            <label>Subiect</label>
+            <select>
+              <option>Informații generale</option>
+              <option>Înscriere / participare</option>
+              <option>Subiecte și bareme</option>
+              <option>Cazare și transport</option>
+              <option>Sponsorizare</option>
+              <option>Altele</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mesaj</label>
+            <textarea placeholder="Scrieți mesajul dvs. aici..." required></textarea>
+          </div>
+          <button type="submit" class="btn-send">Trimite mesajul</button>
+          <div class="form-success" id="contactSuccess">✅ Mesajul a fost trimis cu succes! Vă vom răspunde în maxim 24–48 ore.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Olimpiada Națională · <span>Produse din Lemn 2025</span></div>
+    <ul class="footer-links">
+      <li><a href="#" onclick="showPage('informatii')">Informații</a></li>
+      <li><a href="#" onclick="showPage('sponsori')">Sponsori</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Ministerul Educației · Olimpiada Națională de Fabricarea Produselor din Lemn</p>
+  </footer>
+</div>
+
+<script>
+  // ── PAGE NAVIGATION ──────────────────────────────
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+
+    const page = document.getElementById('page-' + id);
+    const nav  = document.getElementById('nav-' + id);
+    if (page) page.classList.add('active');
+    if (nav)  nav.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(triggerReveal, 100);
+    return false;
+  }
+
+  // ── MOBILE NAV ───────────────────────────────────
+  function toggleMobile() {
+    const mn = document.getElementById('mobileNav');
+    const hb = document.getElementById('hamburger');
+    mn.classList.toggle('open');
+    hb.classList.toggle('open');
+  }
+
+  // ── TABS ─────────────────────────────────────────
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.closest('.section, .page').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── TABLE FILTER ─────────────────────────────────
+  function filterTable(cat, btn) {
+    btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#concurentiTable tbody tr').forEach(row => {
+      row.style.display = (cat === 'all' || row.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // ── REVEAL ANIMATIONS ────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  function triggerReveal() {
+    document.querySelectorAll('.page.active .reveal, .page.active .tl-item').forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.06) + 's';
+      observer.observe(el);
+    });
+  }
+
+  // ── FORMS ────────────────────────────────────────
+  function handleContact(e) {
+    e.preventDefault();
+    const s = document.getElementById('contactSuccess');
+    s.style.display = 'block';
+    e.target.querySelector('.btn-send').textContent = '✓ Trimis!';
+    setTimeout(() => {
+      s.style.display = 'none';
+      e.target.querySelector('.btn-send').textContent = 'Trimite mesajul';
+      e.target.reset();
+    }, 5000);
+  }
+
+  // init
+  triggerReveal();
+</script>
+</body>
+</html>
